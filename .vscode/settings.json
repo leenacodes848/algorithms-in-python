@@ -1,0 +1,14 @@
+{
+    "python.pythonPath": "/bin/python3",
+    "cSpell.ignoreWords": [
+        "ranum"
+    ],
+    "cSpell.words": [
+        "deque"
+    ],
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+}
