@@ -21,14 +21,26 @@
 # -109 <= matrix[i][j] <= 109
 
 def transpose(matrix: list[list[int]]) -> list[list[int]]:
-    # create a res with matrix filled with 0s
-    res = [[0] * len(matrix) for _ in range(len(matrix[0]))]
+    # # solution 1
+    # # create a res with matrix filled with 0s
+    # res = [[0] * len(matrix) for _ in range(len(matrix[0]))]
 
-    # now we just swap the values 
-    for r in range(len(matrix)):
-        for c in range(len(matrix[0])):
-            res[c][r] = matrix[r][c]
+    # # now we just swap the values 
+    # for r in range(len(matrix)):
+    #     for c in range(len(matrix[0])):
+    #         res[c][r] = matrix[r][c]
+    # return res
+
+    # solution 2
+    res = []
+    for c in range(len(matrix[0])):
+        temp = []
+        for r in range(len(matrix)):
+            temp.append(matrix[r][c])
+        
+        res.append(temp)
     return res
+
 
 
 def test_transpose():
