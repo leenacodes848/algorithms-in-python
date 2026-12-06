@@ -30,17 +30,17 @@ def shiftGrid(grid: list[list[int]], k: int) -> list[list[int]]:
 
     res = [[0] * clen for _ in range(rlen)]
 
-    # map values from 3d to 2d grid
-    def from3dto2d(rIdx, cIdx):
+    # map values from 2d to 1d grid
+    def from2dto1d(rIdx, cIdx):
         return rIdx * clen + cIdx
-    # map values from 2d to 3d
-    def from2dto3d(idx):
+    # map values from 1d to 2d
+    def from1dto2d(idx):
         return [ idx // clen, idx % clen]
 
     for r in range(rlen):
         for c in range(clen):
-            idxIn2d = (from3dto2d(r, c) + k) % (rlen * clen)
-            rval, cval = from2dto3d(idxIn2d)
+            idxIn2d = (from2dto1d(r, c) + k) % (rlen * clen)
+            rval, cval = from1dto2d(idxIn2d)
             res[rval][cval] = grid[r][c]
     return res
 
