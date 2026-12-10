@@ -34,14 +34,25 @@ def flipAndInvertImage(image: list[list[int]]) -> list[list[int]]:
 
     # solution 2
     # swap the values
-    for r in image:
-        left = 0
-        right = len(r) - 1
-        while left <= right:
-            r[left], r[right] = 1 - r[right], 1 - r[left]
-            left += 1
-            right -= 1
+    # for r in image:
+    #     left = 0
+    #     right = len(r) - 1
+    #     while left <= right:
+    #         r[left], r[right] = 1 - r[right], 1 - r[left]
+    #         left += 1
+    #         right -= 1
+    # return image
+
+    for listRow in image:
+        ptLeft = 0
+        ptRight = len(listRow)-1
+        while ptLeft <= ptRight:
+            listRow[ptLeft], listRow[ptRight] = 1-listRow[ptRight], 1-listRow[ptLeft]
+            ptLeft += 1
+            ptRight -=1
+    
     return image
+
 
 
 def test_flipAndInvertImage():
