@@ -22,7 +22,6 @@ def earnTheMost(prices: List[int], approach: List[int], mrK: int) -> int:
     # return maxSum
 
     # solution 2
-
     arrLen = len(prices)
     half = mrK // 2
     pre_sum = [0] * (arrLen + 1)
@@ -42,7 +41,6 @@ def earnTheMost(prices: List[int], approach: List[int], mrK: int) -> int:
         best = max(best, maxPrice - old + nxt)
 
     return best
-
 
 
 def test_earnTheMost_example_1():
