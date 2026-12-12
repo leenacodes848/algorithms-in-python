@@ -2,28 +2,48 @@
 from typing import List
 
 def countRounds(deck1: List[int], deck2: List[int]) -> int:
-    res = 0
+    # # solution 1
+    # res = 0
 
-    ptOne = 0
-    ptTwo = 0
+    # ptOne = 0
+    # ptTwo = 0
 
-    while ptOne < len(deck1) and ptTwo < len(deck2):
+    # while ptOne < len(deck1) and ptTwo < len(deck2):
 
-        cardOne = deck1[ptOne]
-        cardTwo = deck2[ptTwo]
+    #     cardOne = deck1[ptOne]
+    #     cardTwo = deck2[ptTwo]
 
-        if cardOne >= cardTwo:
-            deck1.append(cardOne)
-            deck1.append(cardTwo)
+    #     if cardOne >= cardTwo:
+    #         deck1.append(cardOne)
+    #         deck1.append(cardTwo)
+    #     else:
+    #         deck2.append(cardTwo)
+    #         deck2.append(cardOne)
+
+    #     ptOne +=1
+    #     ptTwo +=1
+    #     res +=1
+
+    # return res
+
+    resRounds = 0
+    pt1, pt2 = 0, 0
+    while pt1 < len(deck1) and pt2 < len(deck2):
+
+        c1, c2 = deck1[pt1], deck2[pt2]
+        if c1 >= c2:
+            deck1.append(c1)
+            deck1.append(c2)
         else:
-            deck2.append(cardTwo)
-            deck2.append(cardOne)
+            deck2.append(c2)
+            deck2.append(c1)
+        
+        pt1 +=1
+        pt2 +=1
+        resRounds +=1
 
-        ptOne +=1
-        ptTwo +=1
-        res +=1
+    return resRounds
 
-    return res
 
 def test_countRounds():
     # The 3 examples from the problem
