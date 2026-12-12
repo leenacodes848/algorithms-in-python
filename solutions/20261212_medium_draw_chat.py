@@ -2,38 +2,66 @@
 from typing import List
 def drawChatWindow(messages: List[List[str]], width: int, userWidth: int) -> List[str]:
 
+    # # solution 1
+    # def wrapText(message, userWidth):
+    #     lines = []
+    #     current = ""
+    #     for word in message.split(" "):
+    #         if current == "":
+    #             current = word
+    #         elif len(current) + 1 + len(word) <= userWidth:
+    #             current += " " + word
+    #         else:
+    #             lines.append(current)
+    #             current = word
+    #     lines.append(current)
+    #     return lines
 
-    def wrapText(message, userWidth):
+    # border = "+" + "*" * width + "+"
+    # res = [border] # array of string
+
+    # for user, text in messages:
+
+    #     for line in wrapText(text, userWidth):
+    #         padding = " " * (width - len(line))
+    #         if user == "1":
+    #             #right alight
+    #             res.append("|" + line + padding + "|")
+
+    #         if user == "2":
+    #             # left align
+    #             res.append("|" + padding + line + "|")
+
+    # res.append(border)
+    # return res
+
+    # solution 2
+    res = []
+    border = "+" + "*" * width + "+"
+    res.append(border)
+
+    def wrapText(text, userWidth):
         lines = []
-        current = ""
-        for word in message.split(" "):
-            if current == "":
-                current = word
-            elif len(current) + 1 + len(word) <= userWidth:
-                current += " " + word
+        curr = ""
+        for word in text.split(" "):
+            if curr == "":
+                curr = word
+            elif len(curr) + 1 + len(word) <= userWidth:
+                curr += " " + word
             else:
-                lines.append(current)
-                current = word
-        lines.append(current)
+                lines.append(curr)
+                curr = word
+        lines.append(curr)
         return lines
 
-    border = "+" + "*" * width + "+"
-    res = [border] # array of string
-
-    for user, text in messages:
-
-        for line in wrapText(text, userWidth):
-            padding = " " * (width - len(line))
+    for user, text in messages: # each chat that can be multiple lines
+        for row in wrapText(text, userWidth): # array of lines bucket for width
             if user == "1":
-                #right alight
-                res.append("|" + line + padding + "|")
-
+                res.append("|" + row.ljust(width) + "|")
             if user == "2":
-                # left align
-                res.append("|" + padding + line + "|")
-
+                res.append("|" + row.rjust(width) + "|")
+    
     res.append(border)
-    print(res)
     return res
 
 
