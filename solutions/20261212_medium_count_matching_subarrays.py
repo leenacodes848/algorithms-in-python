@@ -24,42 +24,77 @@ def countMatchingSubarrays(numbers: List[int], pattern: List[int]) -> int:
     # return res
 
 
-    # solution 2 - optimal KMP algorithm
-    # build out comparison
-    arrComparison = []
-    for idx in range(len(numbers) - 1):
-        if numbers[idx] < numbers[idx+1]:
-            arrComparison.append(1)
-        if numbers[idx] == numbers[idx+1]:
-            arrComparison.append(0)
-        if numbers[idx] > numbers[idx+1]:
-            arrComparison.append(-1)
+    # # solution 2 - optimal KMP algorithm
+    # # build out comparison
+    # arrComparison = []
+    # for idx in range(len(numbers) - 1):
+    #     if numbers[idx] < numbers[idx+1]:
+    #         arrComparison.append(1)
+    #     if numbers[idx] == numbers[idx+1]:
+    #         arrComparison.append(0)
+    #     if numbers[idx] > numbers[idx+1]:
+    #         arrComparison.append(-1)
 
-    # build out longest prefix
-    lenPattern = len(pattern)
-    arrLongestPrefix = [0] * lenPattern
+    # # build out longest prefix
+    # lenPattern = len(pattern)
+    # arrLongestPrefix = [0] * lenPattern
+    # j = 0
+    # # loop starting from 1, 
+    # # arrLongestPrefix[0] is always 0, 1 card has nothing shorter to reuse
+    # for i in range(1, lenPattern):
+    #     while j > 0 and pattern[i] != pattern[j]:
+    #         j = arrLongestPrefix[j - 1]
+    #     if pattern[i] == pattern[j]:
+    #         j +=1
+    #     arrLongestPrefix[i] = j
+
+    # count = 0
+    # j = 0
+    # for c in arrComparison:
+    #     while j > 0 and c != pattern[j]:
+    #         j = arrLongestPrefix[j - 1]
+    #     if c == pattern[j]:
+    #         j += 1
+    #     if j == lenPattern:
+    #         count +=1
+    #         j = arrLongestPrefix[j - 1]
+
+    # return count
+
+    # solution 3
+    arrCompare = []
+    for idxNum in range(len(numbers)-1):
+        num1, num2 = numbers[idxNum], numbers[idxNum+1]
+        if num1 < num2:
+            arrCompare.append(1)
+        elif num1 == num2:
+            arrCompare.append(0)
+        elif num1 > num2:
+            arrCompare.append(-1)
+
+    lenArrTrack = len(pattern)
+    arrTrack = [0] * lenArrTrack
     j = 0
-    # loop starting from 1, 
-    # arrLongestPrefix[0] is always 0, 1 card has nothing shorter to reuse
-    for i in range(1, lenPattern):
+    for i in range(1, len(arrTrack)):
         while j > 0 and pattern[i] != pattern[j]:
-            j = arrLongestPrefix[j - 1]
-        if pattern[i] == pattern[j]:
-            j +=1
-        arrLongestPrefix[i] = j
+            j = arrTrack[j-1]
+        if pattern[j] == pattern[i]:
+            j+=1
+        arrTrack[i] = j
 
     count = 0
-    j = 0
-    for c in arrComparison:
-        while j > 0 and c != pattern[j]:
-            j = arrLongestPrefix[j - 1]
-        if c == pattern[j]:
-            j += 1
-        if j == lenPattern:
-            count +=1
-            j = arrLongestPrefix[j - 1]
+    j=0
+    for i in range(len(arrCompare)):
+        while j > 0 and pattern[j] != arrCompare[i]:
+            j = arrTrack[j-1]
+        if pattern[j] == arrCompare[i]:
+            j+=1
+        if j == lenArrTrack:
+            count += 1
+            j = arrTrack[j-1]
 
     return count
+
         
 
     
