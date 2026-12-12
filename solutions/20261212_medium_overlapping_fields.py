@@ -4,15 +4,12 @@ def countOverlappingPairs(centers: List[List[int]]) -> int:
     dictCoord = {}
     for xCoord, yCoord in centers:
 
-        res += dictCoord.get((xCoord, yCoord), 0)
-        nextTo = [(0, 1), (0, -1), (1, 0), (-1, 0)]
-        for xNext, yNext in nextTo:
-            res += dictCoord.get((xCoord + xNext, yCoord + yNext), 0)
-
-        dictCoord[(xCoord, yCoord)] = dictCoord.get((xCoord, yCoord), 0) + 1
-        for xNext, yNext in nextTo:
-            dictCoord[(xCoord + xNext, yCoord + yNext)] = dictCoord.get((xCoord + xNext, yCoord + yNext), 0) + 1
+        for xNext in range(-2, 3):
+            for yNext in range(-2, 3):
+                res += dictCoord.get((xCoord + xNext, yCoord + yNext), 0)
         
+        dictCoord[(xCoord, yCoord)] = dictCoord.get((xCoord, yCoord), 0) + 1
+
     return res
 
 
