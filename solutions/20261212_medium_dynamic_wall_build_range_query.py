@@ -1,1 +1,0 @@
-# https://www.fastprep.io/problems/capital-one-dynamic-wall-range-query

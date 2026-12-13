@@ -1,1 +1,0 @@
-# https://www.fastprep.io/problems/capital-one-symbolic-matrix-pattern
