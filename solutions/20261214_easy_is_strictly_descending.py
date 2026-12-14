@@ -30,14 +30,24 @@ def isStrictlyDescendingAfterShift(nums: List[int], t: int) -> bool:
     #         return False
     # return True
 
-    # solution 4
+    # # solution 4
 
-    def valAt(idx):
-        return nums[(idx - t) % len(nums)]
+    # def valAt(idx):
+    #     return nums[(idx - t) % len(nums)]
 
-    for idx in range(len(nums)-1):
-        if valAt(idx) <= valAt(idx + 1):
+    # for idx in range(len(nums)-1):
+    #     if valAt(idx) <= valAt(idx + 1):
+    #         return False
+    # return True
+
+    # solution 5
+    def numAt(idx):
+        return nums[(idx-t) % len(nums)]
+
+    for idx in range(len(nums) - 1):
+        if numAt(idx) <= numAt(idx + 1):
             return False
+
     return True
 
 

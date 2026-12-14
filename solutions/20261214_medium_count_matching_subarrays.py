@@ -61,39 +61,77 @@ def countMatchingSubarrays(numbers: List[int], pattern: List[int]) -> int:
 
     # return count
 
-    # solution 3
-    arrCompare = []
-    for idxNum in range(len(numbers)-1):
-        num1, num2 = numbers[idxNum], numbers[idxNum+1]
-        if num1 < num2:
-            arrCompare.append(1)
-        elif num1 == num2:
-            arrCompare.append(0)
-        elif num1 > num2:
-            arrCompare.append(-1)
+    # # solution 3
+    # arrCompare = []
+    # for idxNum in range(len(numbers)-1):
+    #     num1, num2 = numbers[idxNum], numbers[idxNum+1]
+    #     if num1 < num2:
+    #         arrCompare.append(1)
+    #     elif num1 == num2:
+    #         arrCompare.append(0)
+    #     elif num1 > num2:
+    #         arrCompare.append(-1)
 
-    lenArrTrack = len(pattern)
-    arrTrack = [0] * lenArrTrack
+    # lenArrTrack = len(pattern)
+    # arrTrack = [0] * lenArrTrack
+    # j = 0
+    # for i in range(1, len(arrTrack)):
+    #     while j > 0 and pattern[i] != pattern[j]:
+    #         j = arrTrack[j-1]
+    #     if pattern[j] == pattern[i]:
+    #         j+=1
+    #     arrTrack[i] = j
+
+    # count = 0
+    # j=0
+    # for i in range(len(arrCompare)):
+    #     while j > 0 and pattern[j] != arrCompare[i]:
+    #         j = arrTrack[j-1]
+    #     if pattern[j] == arrCompare[i]:
+    #         j+=1
+    #     if j == lenArrTrack:
+    #         count += 1
+    #         j = arrTrack[j-1]
+
+    # return count
+
+    # solution 4
+    c = []
+    for idx in range(len(numbers) - 1):
+        curr, nxt = numbers[idx], numbers[idx + 1]
+        if curr < nxt:
+            c.append(1)
+        elif curr == nxt:
+            c.append(0)
+        else:
+            c.append(-1)
+
+    
+    l = len(pattern)
+    track = [0] * l
     j = 0
-    for i in range(1, len(arrTrack)):
+    for i in range(1, l):
         while j > 0 and pattern[i] != pattern[j]:
-            j = arrTrack[j-1]
-        if pattern[j] == pattern[i]:
-            j+=1
-        arrTrack[i] = j
-
+            j = track[j-1]
+        
+        if pattern[i] == pattern[j]:
+            j +=1
+        
+        track[i] = j
+        
     count = 0
-    j=0
-    for i in range(len(arrCompare)):
-        while j > 0 and pattern[j] != arrCompare[i]:
-            j = arrTrack[j-1]
-        if pattern[j] == arrCompare[i]:
+    j =0
+    for i in range(len(c)):
+        while j > 0 and pattern[j] != c[i]:
+            j = track[j-1]
+        if pattern[j] == c[i]:
             j+=1
-        if j == lenArrTrack:
-            count += 1
-            j = arrTrack[j-1]
-
+        if j == l:
+            count+=1
+            j = track[j - 1]
+    
     return count
+
 
         
 

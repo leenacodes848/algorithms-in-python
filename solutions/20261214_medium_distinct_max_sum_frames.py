@@ -1,38 +1,67 @@
 from typing import List
 def sumDistinctWinningBorderValues(matrix: List[List[int]], frameSize: int) -> int:
-    
-    # initialize key variables
+    # # solution 1
+    # # initialize key variables
+    # rlen, clen = len(matrix), len(matrix[0])
+    # k = frameSize
+
+    # # define helper function to get border numbers
+    # def getBorderNums(idxRow, idxCol):
+    #     frameVals = []
+    #     for r in range(frameSize):
+    #         for c in range(frameSize):
+    #             if r == 0 or r == k-1 or c == 0 or c == k-1:
+    #                 frameVals.append(matrix[idxRow+r][idxCol+c])
+    #     return frameVals
+
+    # # need the border sum
+    # maxBorderSum = None
+    # # set of border values that has largest sum
+    # winningVals = set()
+    # # loop thru row and col on upper left indexes
+    # for idxRow in range(rlen - k + 1):
+    #     for idxCol in range(clen - k + 1):
+
+    #         # call helper to get border numbers
+    #         currBorderNums = getBorderNums(idxRow, idxCol)
+    #         # sum up the border numbers and compare it with max sum value
+    #         currSum = sum(currBorderNums)
+    #         if maxBorderSum is None or currSum > maxBorderSum:
+    #             maxBorderSum = sum(currBorderNums)
+    #             winningVals = set(currBorderNums)
+    #         elif maxBorderSum == currSum:
+    #             winningVals.update(currBorderNums)
+
+    # return sum(winningVals)
+
+    # solution 2
+
     rlen, clen = len(matrix), len(matrix[0])
-    k = frameSize
 
-    # define helper function to get border numbers
-    def getBorderNums(idxRow, idxCol):
-        frameVals = []
-        for r in range(frameSize):
-            for c in range(frameSize):
-                if r == 0 or r == k-1 or c == 0 or c == k-1:
-                    frameVals.append(matrix[idxRow+r][idxCol+c])
-        return frameVals
+    def getbordernums(row, col):
+        nums = []
+        for drow in range(frameSize):
+            for dcol in range(frameSize):
+                if drow == 0 or drow == frameSize -1 or dcol == 0 or dcol == frameSize -1:
+                    nums.append(matrix[row + drow][col + dcol])
 
-    # need the border sum
-    maxBorderSum = None
-    # set of border values that has largest sum
-    winningVals = set()
-    # loop thru row and col on upper left indexes
-    for idxRow in range(rlen - k + 1):
-        for idxCol in range(clen - k + 1):
+        return nums
 
-            # call helper to get border numbers
-            currBorderNums = getBorderNums(idxRow, idxCol)
-            # sum up the border numbers and compare it with max sum value
-            currSum = sum(currBorderNums)
-            if maxBorderSum is None or currSum > maxBorderSum:
-                maxBorderSum = sum(currBorderNums)
-                winningVals = set(currBorderNums)
-            elif maxBorderSum == currSum:
-                winningVals.update(currBorderNums)
+    maxBorder = None
+    distinct = set()
 
-    return sum(winningVals)
+    for r in range(rlen - frameSize + 1):
+        for c in range(clen - frameSize + 1):
+            currBorderNums = getbordernums(r, c)
+            if maxBorder is None or sum(currBorderNums) > sum(maxBorder):
+                maxBorder = currBorderNums
+                distinct = set(currBorderNums)
+            elif sum(currBorderNums) == sum(maxBorder):
+                distinct.update(currBorderNums)
+    
+    return sum(distinct)
+
+
 
 
 def test_sumDistinctWinningBorderValues():

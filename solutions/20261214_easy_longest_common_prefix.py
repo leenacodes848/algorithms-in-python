@@ -34,16 +34,16 @@ def longestCommonPrefix(strs: list[str]) -> str:
     # return res
 
     # solution 2
-    strRes = ""
-    strFirstWord = strs[0]
+    res = ""
+    f = strs[0]
 
-    for idx in range(len(strFirstWord)):
+    for idx in range(len(f)):
         for word in strs:
-            if idx == len(word) or word[idx] != strFirstWord[idx]:
-                return strRes
-        strRes += word[idx]
+            if idx >= len(word) or word[idx] != f[idx]:
+                return res
+        res += word[idx]
 
-    return strRes
+    return res
 
 def test_longestCommonPrefix():
     assert longestCommonPrefix(["flower","flow","flight"]) == "fl"

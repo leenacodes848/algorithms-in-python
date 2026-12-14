@@ -2,23 +2,45 @@ from typing import List
 from collections import Counter
 
 def countOneSwapPairs(numbers: List[int]) -> int:
+    # # solution 1
+    # res = 0
+    # seen = Counter()
+    
+    # for num in numbers:
+    #     numstr = str(num)
+    #     temp = {numstr}
+    #     for i in range(len(numstr)):
+    #         for j in range(i+1, len(numstr)):
+    #             oneSwapNum = list(numstr)
+    #             oneSwapNum[i], oneSwapNum[j] = oneSwapNum[j], oneSwapNum[i]
+    #             temp.add("".join(oneSwapNum))
+
+    #     for n in temp:
+    #         res += seen[n]
+
+    #     seen[numstr] +=1
+
+    # return res
+
+    # solution 2
+
     res = 0
     seen = Counter()
-    
     for num in numbers:
         numstr = str(num)
         temp = {numstr}
-        for i in range(len(numstr)):
-            for j in range(i+1, len(numstr)):
-                oneSwapNum = list(numstr)
-                oneSwapNum[i], oneSwapNum[j] = oneSwapNum[j], oneSwapNum[i]
-                temp.add("".join(oneSwapNum))
 
-        for n in temp:
-            res += seen[n]
+        for i in range(len(numstr)):
+
+            for j in range(i+1, len(numstr)):
+                numlist = list(numstr)
+                numlist[i], numlist[j] = numlist[j], numlist[i]
+                temp.add("".join(numlist))
+            
+        for t in temp:
+            res += seen[t]
 
         seen[numstr] +=1
-
     return res
 
 

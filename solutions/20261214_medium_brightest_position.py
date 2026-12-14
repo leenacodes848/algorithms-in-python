@@ -3,35 +3,52 @@ from typing import List
 from collections import Counter
 from collections import defaultdict
 def brightestPosition(lights: List[List[int]]) -> int:
-
     # # solution 1
     # counterLightSpot = Counter()
     # for lamp in lights:
     #     position, radius = lamp
     #     for i in range(position-radius, position+radius+1):
     #         counterLightSpot[i] +=1
-
-    
     # # maxBrightness = max(counterLightSpot.values())
     # # return min(pos for pos, count in counterLightSpot.items() if count == maxBrightness)
     # return min(counterLightSpot.items(), key=lambda x: (-x[1], x[0]))[0]
-
-    # solution 2
-    res = None
-    dictChange = defaultdict(int)
-    for position, radius in lights:
-        dictChange[position - radius] +=1
-        dictChange[position + radius + 1] -=1
-
-    brightness = 0
-    maxBrightness = 0
-    for coord in sorted(dictChange):
-        brightness += dictChange[coord]
-        if brightness > maxBrightness:   
-            maxBrightness = brightness
-            res = coord
     
-    return res
+    # # solution 2
+    # res = None
+    # dictChange = defaultdict(int)
+    # for position, radius in lights:
+    #     dictChange[position - radius] +=1
+    #     dictChange[position + radius + 1] -=1
+
+    # brightness = 0
+    # maxBrightness = 0
+    # for coord in sorted(dictChange):
+    #     brightness += dictChange[coord]
+    #     if brightness > maxBrightness:   
+    #         maxBrightness = brightness
+    #         res = coord
+    
+    # return res
+
+    # solution 3
+    dictBright = Counter()
+
+    for position, radius in lights:
+        dictBright[position - radius] +=1
+        dictBright[position + radius +1] -=1
+    
+    maxPosition = None
+    maxBright = 0
+    bright = 0
+    for idx in sorted(dictBright):
+        bright += dictBright[idx]
+        if maxPosition == None or bright > maxBright:
+            maxBright = bright
+            maxPosition = idx
+
+    return maxPosition
+
+    
 
 
 

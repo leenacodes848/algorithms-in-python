@@ -7,11 +7,9 @@ def countOverlappingPairs(centers: List[List[int]]) -> int:
         for xNext in range(-2, 3):
             for yNext in range(-2, 3):
                 res += dictCoord.get((xCoord + xNext, yCoord + yNext), 0)
-        
         dictCoord[(xCoord, yCoord)] = dictCoord.get((xCoord, yCoord), 0) + 1
 
     return res
-
 
 
 def test_countOverlappingPairs():

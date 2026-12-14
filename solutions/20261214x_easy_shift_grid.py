@@ -26,23 +26,37 @@
 # 0 <= k <= 100
 
 def shiftGrid(grid: list[list[int]], k: int) -> list[list[int]]:
+    # # solution 1
+    # rlen, clen = len(grid), len(grid[0])
+
+    # res = [row[:] for row in grid]
+
+    # # map values from 2d to 1d grid
+    # def from2dto1d(rIdx, cIdx):
+    #     return rIdx * clen + cIdx
+    # # map values from 1d to 2d
+    # def from1dto2d(idx):
+    #     return [ idx // clen, idx % clen]
+
+    # for r in range(rlen):
+    #     for c in range(clen):
+    #         idxIn2d = (from2dto1d(r, c) + k) % (rlen * clen)
+    #         rval, cval = from1dto2d(idxIn2d)
+    #         res[rval][cval] = grid[r][c]
+    # return res
+
+    # solution 2
     rlen, clen = len(grid), len(grid[0])
-
-    res = [row[:] for row in grid]
-
-    # map values from 2d to 1d grid
-    def from2dto1d(rIdx, cIdx):
-        return rIdx * clen + cIdx
-    # map values from 1d to 2d
-    def from1dto2d(idx):
-        return [ idx // clen, idx % clen]
+    nGrid = [row[:] for row in grid]
 
     for r in range(rlen):
         for c in range(clen):
-            idxIn2d = (from2dto1d(r, c) + k) % (rlen * clen)
-            rval, cval = from1dto2d(idxIn2d)
-            res[rval][cval] = grid[r][c]
-    return res
+            idxOneD = getOneD(r, c)
+            idxShifted = (idxOneD + k) % (rlen * clen)
+            nr, nc = getTwoD(idxShifted)
+            nGrid[nr][nc] = grid[r][c]
+
+    return n
 
 
 def test_shiftGrid():
