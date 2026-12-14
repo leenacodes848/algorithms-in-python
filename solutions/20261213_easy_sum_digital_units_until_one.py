@@ -3,34 +3,32 @@ import random
 from typing import List
 from collections import Counter
 def sumDigitsUntilOne(numbers: List[str]) -> int:
-    # # solution 1
-    # arrFinalVals = {}
-    # for num in numbers:
-    #     pt = 0
-    #     currSum = 0
-    #     while pt < len(num):
-    #         currSum += int(num[pt])
-    #         if currSum > 9:
-    #             temp = str(currSum)
-    #             currSum = int(temp[0]) + int(temp[1])
-    #         pt +=1
-
-    #     arrFinalVals[currSum] = arrFinalVals.get(currSum, 0) + 1
-    # maxCount = 0
-    # mode = -1
-    # for keyFinal, valCount in arrFinalVals.items():
-    #     if valCount > maxCount:
-    #         maxCount = valCount
-    #         mode = keyFinal
-    # return mode
-
-    # solution 2
-    counter = Counter()
+    # solution 1
+    arrFinalVals = Counter()
     for num in numbers:
-        s = sum(map(int, num)) # this sums things up
-        d = 0 if s == 0 else 1 + (s - 1) % 9
-        counter[d] +=1
-    return counter.most_common(1)[0][0]
+        pt = 0
+        currSum = 0
+        while pt < len(num):
+            currSum += int(num[pt])
+            if currSum > 9:
+                temp = str(currSum)
+                currSum = int(temp[0]) + int(temp[1])
+            pt +=1
+
+        arrFinalVals[currSum] += 1
+
+    return arrFinalVals.most_common(1)[0][0]
+
+    # # solution 2
+    # counter = Counter()
+    # for num in numbers:
+    #     s = sum(map(int, num)) # this sums things up
+
+    #     finalSum = 0
+    #     if s != 0:
+    #         finalSum = 1 + (s - 1) % 9
+    #     counter[finalSum] +=1
+    # return counter.most_common(1)[0][0]
 
 
 def test_sumDigitsUntilOne():

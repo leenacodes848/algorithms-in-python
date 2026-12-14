@@ -1,14 +1,23 @@
     
 from typing import List 
 def sortAdjacentPairs(values: List[int]) -> List[int]:
+    # # solution 1
+    # res = values[:]
 
-    res = values[:]
+    # for idx in range(1, len(res), 2):
+    #     if res[idx] < res[idx-1]:
+    #         res[idx], res[idx-1] = res[idx-1], res[idx]
 
-    for idx in range(1, len(res), 2):
-        if res[idx] < res[idx-1]:
-            res[idx], res[idx-1] = res[idx-1], res[idx]
+    # return res
 
-    return res
+    # solution 2
+    for idx in range(0, len(values)-1, 2):
+        curr = values[idx]
+        nxt = values[idx+1]
+        if curr > nxt:
+            values[idx], values[idx+1] = values[idx+1], values[idx]
+
+    return values
 
 
 # Example 1

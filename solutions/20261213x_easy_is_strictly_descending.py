@@ -20,13 +20,23 @@ def isStrictlyDescendingAfterShift(nums: List[int], t: int) -> bool:
     #         return False
     # return True
 
-    # solution 3
-    arrLen = len(nums)
-    idxStart = (arrLen - t) % arrLen
-    for idx in range(arrLen - 1):
-        curr = nums[(idxStart + idx) % arrLen]
-        nxt = nums[(idxStart + idx + 1) % arrLen]
-        if curr <= nxt:
+    # # solution 3
+    # arrLen = len(nums)
+    # idxStart = (arrLen - t) % arrLen
+    # for idx in range(arrLen - 1):
+    #     curr = nums[(idxStart + idx) % arrLen]
+    #     nxt = nums[(idxStart + idx + 1) % arrLen]
+    #     if curr <= nxt:
+    #         return False
+    # return True
+
+    # solution 4
+
+    def valAt(idx):
+        return nums[(idx - t) % len(nums)]
+
+    for idx in range(len(nums)-1):
+        if valAt(idx) <= valAt(idx + 1):
             return False
     return True
 

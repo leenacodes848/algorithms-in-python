@@ -30,25 +30,43 @@ def checkInTimes(arrivalTimes: List[int]) -> List[int]:
         
     # return res
 
-    # solution 2
-    res = []
-    peopleInLine = deque()
-    deskFreeAt = 0
+    # # solution 2
+    # res = []
+    # finishTimes = deque()
+    # deskFreeAt = 0
 
-    for arriveTime in arrivalTimes:
-        if peopleInLine and peopleInLine[0] <= arriveTime:
-            peopleInLine.popleft()
+    # for arriveTime in arrivalTimes:
+    #     if finishTimes and finishTimes[0] <= arriveTime:
+    #         finishTimes.popleft()
 
-        if len(peopleInLine) > 10:
-            res.append(-1)
+    #     if len(finishTimes) > 10:
+    #         res.append(-1)
 
-        else:
-            startTime = max(arriveTime, deskFreeAt)
-            deskFreeAt = startTime + 30
-            peopleInLine.append(deskFreeAt)
-            res.append(startTime)
+    #     else:
+    #         startTime = max(arriveTime, deskFreeAt)
+    #         deskFreeAt = startTime + 30
+    #         finishTimes.append(deskFreeAt)
+    #         res.append(startTime)
         
+    # return res
+
+    #solution 3
+    res = []
+    finishTime = deque()
+    deskFreeAt = 0
+    for a in arrivalTimes:
+        if finishTime and finishTime[0] <= a:
+            finishTime.popleft()
+
+        if len(finishTime) > 10:
+            res.append(-1)
+        else:
+            startTime = max(a, deskFreeAt)
+            deskFreeAt = startTime + 30
+            finishTime.append(deskFreeAt)
+            res.append(startTime)
     return res
+
 
 # Example 1
 # arrivalTimes = [0, 0, 0]

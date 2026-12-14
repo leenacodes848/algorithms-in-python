@@ -3,8 +3,7 @@ from typing import List
 def findLowestInRange(numbers: List[int], nRange: List[int]) -> int:
     res = 0
     for n in numbers:
-        if n > nRange[0] and n < nRange[1]:
-            if res == 0 or n < res:
+        if n > nRange[0] and n < nRange[1] and (res == 0 or n < res):
                 res = n
     return res
 

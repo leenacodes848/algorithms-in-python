@@ -43,15 +43,17 @@ def flipAndInvertImage(image: list[list[int]]) -> list[list[int]]:
     #         right -= 1
     # return image
 
-    for listRow in image:
+    for row in image:
         ptLeft = 0
-        ptRight = len(listRow)-1
+        ptRight = len(row)-1
         while ptLeft <= ptRight:
-            listRow[ptLeft], listRow[ptRight] = 1-listRow[ptRight], 1-listRow[ptLeft]
+            row[ptLeft], row[ptRight] = 1-row[ptRight], 1-row[ptLeft]
             ptLeft += 1
             ptRight -=1
     
     return image
+
+
 
 
 

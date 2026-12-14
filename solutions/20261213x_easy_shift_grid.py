@@ -28,7 +28,7 @@
 def shiftGrid(grid: list[list[int]], k: int) -> list[list[int]]:
     rlen, clen = len(grid), len(grid[0])
 
-    res = [[0] * clen for _ in range(rlen)]
+    res = [row[:] for row in grid]
 
     # map values from 2d to 1d grid
     def from2dto1d(rIdx, cIdx):

@@ -41,7 +41,6 @@ def two_sum(numbers, target):
 
     # solution 3
     
-    res = [] # index of the sum
     dictSeen = {}
     for idx, val in enumerate(numbers):
         diff = target - val

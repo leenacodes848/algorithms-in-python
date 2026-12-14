@@ -25,14 +25,14 @@ def rankTeams(wins: List[int], draws: List[int], scored: List[int], conceded: Li
 
     # return [firstPlace[-1], secondPlace[-1]]
 
-    def pointCompare(i):
+    def rank(i):
         return (
             -(3 * wins[i] + draws[i]),
             -(scored[i] - conceded[i]),
             -(scored[i]),
             i
         )
-    teams = sorted(range(len(wins)), key=pointCompare)
+    teams = sorted(range(len(wins)), key=rank)
     return [teams[0], teams[1]]
     
     

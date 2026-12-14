@@ -13,7 +13,6 @@ def totalFishCaught(fishSizes: List[int], baitSizes: List[int]) -> int:
             caughtNum += 1
             used += 1
             pointerFish += 1
-
     return caughtNum
 
     
